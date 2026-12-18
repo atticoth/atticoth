@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 248" width="440" height="248" role="img" aria-label="06 Establish connection. Have an idea? Let&#x27;s build something extraordinary. GitHub: atticoth.">
+<style>
+text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;white-space:pre}
+.cursor{animation:blink 1.2s steps(1) infinite}
+.pulse{stroke-dasharray:8 120;stroke-dashoffset:8;stroke-linecap:round;animation:flow 4s linear infinite}
+.led{animation:led 4s ease-in-out infinite}
+@keyframes blink{50%{opacity:0}}
+@keyframes flow{to{stroke-dashoffset:-100}}
+@keyframes led{0%,60%,100%{opacity:.45}25%{opacity:1}}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+<defs><linearGradient id="edge" x2="1" y2="1"><stop stop-color="#00D9FF" stop-opacity=".65"/><stop offset=".35" stop-color="#263349"/><stop offset=".7" stop-color="#263349"/><stop offset="1" stop-color="#8B5CF6" stop-opacity=".8"/></linearGradient></defs>
+<path d="M1.0 1.0H421.0L439.0 19.0V247.0H19.0L1.0 229.0Z" fill="#07060F" stroke="url(#edge)" stroke-width="1.5"/>
+<text x="16.0" y="46.0" font-size="20" textLength="24.0" fill="#00D9FF" font-weight="700" >06</text><text x="50.0" y="46.0" font-size="18" textLength="248.4" fill="#E6EDF3" font-weight="700" >// ESTABLISH CONNECTION</text><path d="M316 40H424" stroke="#263349" stroke-width="1.5"/><path d="M388 40H424" stroke="#8B5CF6" stroke-width="3"/><text x="16.0" y="106.0" font-size="17" textLength="132.6" fill="#E6EDF3" font-weight="700" >Have an idea?</text><text x="16.0" y="138.0" font-size="17" textLength="367.2" fill="#E6EDF3" >Let&#x27;s build something extraordinary.</text><path d="M16.0 166.0H240.0L252.0 178.0V220.0H28.0L16.0 208.0Z" fill="#111827" stroke="#00D9FF" stroke-width="1.5"/><path transform="translate(34.0 182.0) scale(0.917)" fill="#E6EDF3" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/><text x="68.0" y="199.0" font-size="18" textLength="86.4" fill="#E6EDF3" font-weight="700" >atticoth</text><path d="M208 193h22m-8 -8l8 8l-8 8" fill="none" stroke="#00D9FF" stroke-width="2"/>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 176" width="440" height="176" role="img" aria-label="05 GitHub intelligence. Waiting for the first data sync.">
+<style>
+text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;white-space:pre}
+.cursor{animation:blink 1.2s steps(1) infinite}
+.pulse{stroke-dasharray:8 120;stroke-dashoffset:8;stroke-linecap:round;animation:flow 4s linear infinite}
+.led{animation:led 4s ease-in-out infinite}
+@keyframes blink{50%{opacity:0}}
+@keyframes flow{to{stroke-dashoffset:-100}}
+@keyframes led{0%,60%,100%{opacity:.45}25%{opacity:1}}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+<defs><linearGradient id="edge" x2="1" y2="1"><stop stop-color="#00D9FF" stop-opacity=".65"/><stop offset=".35" stop-color="#263349"/><stop offset=".7" stop-color="#263349"/><stop offset="1" stop-color="#8B5CF6" stop-opacity=".8"/></linearGradient></defs>
+<path d="M1.0 1.0H421.0L439.0 19.0V175.0H19.0L1.0 157.0Z" fill="#07060F" stroke="url(#edge)" stroke-width="1.5"/>
+<text x="16.0" y="46.0" font-size="20" textLength="24.0" fill="#00D9FF" font-weight="700" >05</text><text x="50.0" y="46.0" font-size="18" textLength="237.6" fill="#E6EDF3" font-weight="700" >// GITHUB INTELLIGENCE</text><path d="M306 40H424" stroke="#263349" stroke-width="1.5"/><path d="M388 40H424" stroke="#8B5CF6" stroke-width="3"/><path d="M16.0 84.0H412.0L424.0 96.0V148.0H28.0L16.0 136.0Z" fill="#111827" stroke="#263349" /><rect class="led" x="34" y="111" width="10" height="10" fill="#A970FF"/><text x="58.0" y="121.0" font-size="16" textLength="259.2" fill="#94A3B8" >Waiting for first data sync</text>
+</svg>
