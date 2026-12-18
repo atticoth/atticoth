@@ -89,13 +89,18 @@ def cursor(x, y, size, color=CYAN):
 
 
 def section(width, number, title):
-    """Section heading; content starts at y = 84."""
+    """Section heading; content starts at y = top(width)."""
     m = margin(width)
+    y = top(width) - 38 if width == MOBILE else top(width) - 24
     label = f"// {title}"
     end = m + 34 + len(label) * 10.8 + 18
-    return (text(m, 46, number, 20, CYAN, True) + text(m + 34, 46, label, 18, WHITE, True)
-            + f'<path d="M{end:.0f} 40H{width - m}" stroke="{LINE}" stroke-width="1.5"/>'
-            + f'<path d="M{width - m - 36} 40H{width - m}" stroke="{VIOLET}" stroke-width="3"/>')
+    return (text(m, y, number, 20, CYAN, True) + text(m + 34, y, label, 18, WHITE, True)
+            + f'<path d="M{end:.0f} {y - 6}H{width - m}" stroke="{LINE}" stroke-width="1.5"/>'
+            + f'<path d="M{width - m - 36} {y - 6}H{width - m}" stroke="{VIOLET}" stroke-width="3"/>')
+
+
+def top(width):
+    return 62 if width == DESKTOP else 84
 
 
 def margin(width):

@@ -12,7 +12,7 @@ import urllib.request
 from datetime import datetime, timezone
 
 from nexus import (CYAN, DESKTOP, DIM, LILAC, LINE, MOBILE, PINK, VIOLET, WHITE, box, margin, save,
-                   section, text)
+                   section, text, top)
 
 LOGIN = os.environ.get("PROFILE_LOGIN", "atticoth")
 QUERY = """query($login:String!,$after:String){user(login:$login){
@@ -63,56 +63,56 @@ def fetch(token):
 
 
 def render(W, data):
-    wide, m = W == DESKTOP, margin(W)
+    wide, m, y0 = W == DESKTOP, margin(W), top(W)
     b = section(W, "05", "GITHUB INTELLIGENCE")
     if not data:
-        b += box(m, 84, W - 2 * m, 64) + f'<rect class="led" x="{m + 18}" y="111" width="10" height="10" fill="{LILAC}"/>'
-        b += text(m + 42, 121, "Waiting for first data sync", 16, DIM)
-        return save("github", W, 176, "05 GitHub intelligence. Waiting for the first data sync.", b)
-    gap = 14
-    w = (W - 2 * m - gap) / 2 if wide else W - 2 * m
-    card_h = 226
-    cards = [(m, 84), (m + w + gap, 84) if wide else (m, 84 + card_h + gap)]
-    for (x, y), title in zip(cards, ("STATS", "TOP LANGUAGES")):
-        b += box(x, y, w, card_h) + text(x + 18, y + 32, title, 16, CYAN, True)
-    (sx, sy), (lx, ly) = cards
+        b += box(m, y0, W - 2 * m, 64) + f'<rect class="led" x="{m + 18}" y="{y0 + 27}" width="10" height="10" fill="{LILAC}"/>'
+        b += text(m + 42, y0 + 37, "Waiting for first data sync", 16, DIM)
+        return save("github", W, y0 + 92, "05 GitHub intelligence. Waiting for the first data sync.", b)
+    gap, inner = 14, W - 2 * m
+    if wide:  # three cards in one row
+        w, h, ah, pad, fs, head = (inner - 2 * gap) / 3, 178, 178, 14, 14, 15
+        (sx, sy), (lx, ly), (ax, ay) = [(m + i * (w + gap), y0) for i in range(3)]
+    else:
+        w, h, ah, pad, fs, head = inner, 226, 214, 18, 16, 16
+        (sx, sy), (lx, ly), (ax, ay) = [(m, y0 + i * (h + gap)) for i in range(3)]
+    first, step = (56, 26) if wide else (68, 33)
+    for x, y, ch, title in ((sx, sy, h, "STATS"), (lx, ly, h, "TOP LANGUAGES"), (ax, ay, ah, "ACTIVITY")):
+        b += box(x, y, w, ch) + text(x + pad, y + (26 if wide else 32), title, head, CYAN, True)
     for i, (name, value) in enumerate(data["stats"]):
-        yy = sy + 68 + i * 33
-        b += text(sx + 18, yy, name, 16, "#B6C2D2") + text(sx + w - 18, yy, f"{value:,}", 17, WHITE, True, "end")
+        yy = sy + first + i * step
+        b += text(sx + pad, yy, name, fs, "#B6C2D2") + text(sx + w - pad, yy, f"{value:,}", fs, WHITE, True, "end")
     if not data["langs"]:
-        b += text(lx + 18, ly + 68, "No public language data", 16, DIM)
-    bar = w - 36
+        b += text(lx + pad, ly + first, "No public language data", fs, DIM)
+    bar = w - 2 * pad
     for i, (name, share) in enumerate(data["langs"]):
-        yy = ly + 60 + i * 34
+        yy = ly + (50 if wide else 60) + i * (27 if wide else 34)
         color = (CYAN, LILAC, VIOLET, PINK, DIM)[i]
-        b += text(lx + 18, yy, name[:24], 15, "#B6C2D2") + text(lx + w - 18, yy, f"{share:.1%}", 15, WHITE, True, "end")
-        b += f'<path d="M{lx + 18:.1f} {yy + 9}h{bar:.1f}" stroke="{LINE}" stroke-width="4"/><path d="M{lx + 18:.1f} {yy + 9}h{max(bar * share, 2):.1f}" stroke="{color}" stroke-width="4"/>'
+        b += text(lx + pad, yy, name[:20], fs - 1, "#B6C2D2") + text(lx + w - pad, yy, f"{share:.1%}", fs - 1, WHITE, True, "end")
+        b += f'<path d="M{lx + pad:.1f} {yy + 7}h{bar:.1f}" stroke="{LINE}" stroke-width="3"/><path d="M{lx + pad:.1f} {yy + 7}h{max(bar * share, 2):.1f}" stroke="{color}" stroke-width="3"/>'
     # weekly activity
-    y = cards[1][1] + card_h + gap
-    full, ah = W - 2 * m, 214
-    b += box(m, y, full, ah) + text(m + 18, y + 32, "CONTRIBUTION ACTIVITY", 16, CYAN, True)
-    x0, x1, top, base = m + 18, W - m - 18, y + 66, y + ah - 42
-    b += "".join(f'<path d="M{x0} {gy:.0f}H{x1}" stroke="{LINE}" stroke-dasharray="2 6"/>' for gy in (top, (top + base) / 2))
-    b += f'<path d="M{x0} {base}H{x1}" stroke="{LINE}" stroke-width="1.5"/>'
+    x0, x1, hi, base = ax + pad, ax + w - pad, ay + (48 if wide else 66), ay + ah - (32 if wide else 42)
+    b += "".join(f'<path d="M{x0:.1f} {gy:.0f}H{x1:.1f}" stroke="{LINE}" stroke-dasharray="2 6"/>' for gy in (hi, (hi + base) / 2))
     weeks = data["weeks"] if wide else data["weeks"][-26:]
-    peak = max(v for _, v in weeks)
-    step = (x1 - x0) / max(len(weeks) - 1, 1)
-    pts = [(x0 + i * step, base - (base - top) * v / max(peak, 1)) for i, (_, v) in enumerate(weeks)]
+    peak = max((v for _, v in weeks), default=0)
+    gapx = (x1 - x0) / max(len(weeks) - 1, 1)
+    pts = [(x0 + i * gapx, base - (base - hi) * v / max(peak, 1)) for i, (_, v) in enumerate(weeks)]
     line = "L".join(f"{px:.1f} {py:.1f}" for px, py in pts)
     b += f'<defs><linearGradient id="area" x2="0" y2="1"><stop stop-color="{VIOLET}" stop-opacity=".55"/><stop offset="1" stop-color="{VIOLET}" stop-opacity=".04"/></linearGradient></defs>'
-    b += f'<path d="M{x0} {base}L{line}L{x1} {base}Z" fill="url(#area)"/><path d="M{line}" fill="none" stroke="{CYAN}" stroke-width="2" stroke-linejoin="round"/>'
-    b += text(x1, y + 32, f"peak {peak}/week", 14, DIM, anchor="end")
+    b += f'<path d="M{x0:.1f} {base}L{line}L{x1:.1f} {base}Z" fill="url(#area)"/><path d="M{line}" fill="none" stroke="{CYAN}" stroke-width="2" stroke-linejoin="round"/>'
+    b += text(x1, ay + (26 if wide else 32), f"peak {peak}/week", fs - 2, DIM, anchor="end")
     last, free = "", x0
     for (date, _), (px, _) in zip(weeks, pts):
         month = datetime.strptime(date, "%Y-%m-%d").strftime("%b")
         if month != last and px >= free and px + 26 <= x1:
-            b += text(px, base + 24, month, 14, DIM)
-            free = px + 50
+            b += text(px, base + 20, month, 13, DIM)
+            free = px + 48
         last = month
-    b += text(W - m, y + ah + 26, f"Public data, synced {data['synced']}", 14, DIM, anchor="end")
+    end = ay + ah
+    b += text(W - m, end + 20, f"Public data, synced {data['synced']}", 12 if wide else 14, DIM, anchor="end")
     label = ("05 GitHub intelligence. " + ", ".join(f"{n}: {v}" for n, v in data["stats"]) + ". Top languages: "
              + ", ".join(f"{n} {s:.1%}" for n, s in data["langs"]) + ".")
-    save("github", W, y + ah + 44, label, b)
+    save("github", W, end + (34 if wide else 44), label, b)
 
 
 if __name__ == "__main__":
