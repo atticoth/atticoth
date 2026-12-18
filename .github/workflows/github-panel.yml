@@ -1,0 +1,35 @@
+name: Update GitHub panel
+
+on:
+  schedule:
+    - cron: "17 6 * * 1" # Mondays, 03:17 in Sao Paulo
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/**"
+      - ".github/workflows/github-panel.yml"
+
+permissions:
+  contents: write
+
+concurrency: github-panel
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build panel from public GitHub data
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PROFILE_LOGIN: ${{ github.repository_owner }}
+        run: python3 scripts/update_github_panel.py
+      - name: Commit only if the panel changed
+        run: |
+          git diff --quiet -- assets && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/github.svg assets/github-mobile.svg
+          git commit -m "chore: sync GitHub panel"
+          git push
